@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A · متابعة يومي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf1f7;--text:#12202e;--muted:#4f6379;--glass:rgba(255,255,255,.58);--stroke:rgba(20,45,80,.13);--a:#0e9a82;--b:#3b63d6;--warn:#b7791f;--ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1118;--text:#e8eff6;--muted:#9db0c4;--glass:rgba(255,255,255,.06);--stroke:rgba(255,255,255,.13);--a:#6ee7c8;--b:#8aaaff;--warn:#f0c46b;--ink:#06201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1118;--text:#e8eff6;--muted:#9db0c4;--glass:rgba(255,255,255,.06);--stroke:rgba(255,255,255,.13);--a:#6ee7c8;--b:#8aaaff;--warn:#f0c46b;--ink:#06201a;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
+#app{clip-path:circle(0 at 44px 44px);position:relative}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blobs i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--a);top:-20vmax;left:-15vmax}
+.blobs i:nth-child(2){background:var(--b);bottom:-25vmax;right:-15vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+#logo{position:fixed;z-index:60;left:16px;top:calc(env(safe-area-inset-top,0px) + 12px);width:52px;height:52px;display:grid;place-items:center;font-weight:800;font-size:34px;line-height:1;direction:ltr;border-radius:28%;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer;box-shadow:0 0 50px color-mix(in srgb,var(--a) 40%,transparent)}
+#logo span{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ring{position:fixed;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:1px solid var(--a);background:radial-gradient(circle,transparent 55%,color-mix(in srgb,var(--a) 25%,transparent));pointer-events:none;z-index:55}
+header.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;margin:12px 16px 0;min-height:52px;padding:6px 14px 6px 84px;border-radius:999px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:2px 12px;border-radius:99px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--text);background:var(--stroke);outline:none}
+.nav .logout-btn{margin-right:auto;background:rgba(220,53,69,.15);color:#e55353;border:1px solid rgba(220,53,69,.3);border-radius:99px;padding:2px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nav .logout-btn:hover{background:rgba(220,53,69,.25)}
+main{max-width:860px;margin:0 auto;padding:10px 16px 80px}
+h2{font-size:clamp(22px,4.5vw,30px);margin:46px 0 12px;font-weight:800}
+.glass{background:var(--glass);border:1px solid var(--stroke);border-radius:22px;padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.glass h3{margin:0 0 6px;font-size:17px}
+.k,small{color:var(--muted);font-size:14px}
+.big{font-size:42px;font-weight:800;line-height:1.2;color:var(--a)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.grid .glass{margin:0}
+.dn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px}.dn b{text-align:center;font-size:15px}
+.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.hero svg{flex:none}
+.btn{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:600;font-size:15px;background:linear-gradient(135deg,var(--a),var(--b));color:var(--ink);cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.9}
+.btn.s{background:var(--stroke);color:var(--text)}.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,.chip:focus-visible,#logo:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--glass);color:var(--text);font:inherit;font-size:16px}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--stroke);background:var(--glass);color:var(--text);border-radius:99px;padding:3px 12px;font:inherit;font-size:14px;cursor:pointer}
+ul.l{list-style:none;margin:8px 0 0;padding:0}
+ul.l li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--stroke)}
+ul.l li:last-child{border:0}ul.l li span{flex:1}ul.l b{color:var(--a)}
+ul.l .tt{font-weight:800}
+.x{border:0;background:var(--stroke);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.mr{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.bar{height:8px;border-radius:9px;background:var(--stroke);margin-top:4px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar.in b{width:var(--w)}
+.qs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.wk{display:flex;gap:8px;align-items:flex-end}.wc{flex:1;text-align:center}
+.wb{height:80px;display:flex;align-items:flex-end;background:var(--stroke);border-radius:8px;overflow:hidden}
+.wb i{display:block;width:100%;background:linear-gradient(var(--b),var(--a))}.wb i.ov{background:var(--warn)}
+.gi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.gi label{font-size:13px;color:var(--muted)}
+details.glass summary{cursor:pointer;font-weight:700;font-size:17px}
+details.glass p,details.glass li{color:var(--muted);font-size:15px;margin:6px 0}
+details.glass ul{padding-inline-start:20px;margin:6px 0 0}
+.note{color:var(--warn);font-size:14px}
+.r{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}.r.in{opacity:1;transform:none}
+
+/* تنسيقات شاشة تسجيل الدخول */
+#auth-box{max-width:420px;margin:80px auto;padding:24px;text-align:center}
+#auth-box h2{margin:0 0 8px;font-size:26px}
+#auth-box .field{margin-bottom:12px;text-align:right}
+#auth-err{color:#e55353;font-size:14px;margin:8px 0;min-height:20px}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--glass);color:var(--text);border:1px solid var(--stroke);margin-top:10px}
+.user-badge{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;margin-top:14px;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none}.blobs i{animation:none}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="logo" role="button" tabindex="0" aria-label="إعادة الأنيميشن"><span>A</span></div>
+<div id="app">
+<div class="blobs" aria-hidden="true"><i></i><i></i></div>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="auth-screen" style="padding:16px">
+  <div id="auth-box" class="glass">
+    <h2>تسجيل الدخول</h2>
+    <p class="k" style="margin-bottom:18px">سجّل دخولك لحفظ ومزامنة بياناتك على السحابة</p>
+    <div class="field"><input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email"></div>
+    <div class="field"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password"></div>
+    <div id="auth-err"></div>
+    <button class="btn" id="btn-login" style="width:100%;margin-bottom:8px">دخول</button>
+    <button class="btn s" id="btn-signup" style="width:100%">إنشاء حساب جديد</button>
+    <div style="margin:12px 0;font-size:13px;color:var(--muted)">أو</div>
+    <button class="btn google-btn" id="btn-google">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      المتابعة باستخدام Google
+    </button>
+  </div>
+</div>
+
+<!-- محتوى التطبيق الرئيسي (يظهر بعد تسجيل الدخول) -->
+<div id="main-content" hidden>
+<header class="nav">
+  <a href="#today">النهاردة</a>
+  <a href="#add">سجّل أكلك</a>
+  <a href="#more">خطوات وماية</a>
+  <a href="#week">الأسبوع</a>
+  <a href="#plan">الخطة</a>
+  <button class="logout-btn" id="btn-logout">خروج</button>
+</header>
+<main>
+<div class="glass user-badge r">
+  <span id="user-info">مرحباً بك</span>
+  <small id="sync-status" style="color:var(--a)">متصل بالسحابة ●</small>
+</div>
+
+<section id="today">
+<div class="dn r"><button class="btn s" id="pd">اليوم السابق</button><b id="dl"></b><button class="btn s" id="nd">التالي</button></div>
+<div class="glass hero r">
+<svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--stroke)" stroke-width="10"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1s ease"/></svg>
+<div><div class="k">الباقي من سعراتك</div><div class="big" id="left">0</div><div class="k" id="eat"></div></div>
+</div>
+<div class="glass r" id="mac"></div>
+</section>
+
+<section id="add">
+<h2 class="r">سجّل أكلك</h2>
+<div class="glass r">
+<div class="row"><input id="fi" type="text" autocomplete="off" placeholder="مثال: 3 بيض + 200 جم رز" aria-label="اكتب اللي أكلته"><button class="btn" id="ad">أضف</button></div>
+<small id="hn"></small>
+<div class="chips" id="ch"></div>
+<ul class="l" id="pr"></ul>
+<div id="mkw" hidden style="margin-top:8px"><input id="mk" type="text" inputmode="decimal" placeholder="اكتب سعراتها بنفسك (رقم)" aria-label="سعرات يدوية"></div>
+</div>
+<div class="glass r"><h3>اللي أكلته</h3><ul class="l" id="lg"></ul></div>
+</section>
+
+<section id="more">
+<h2 class="r">خطوات وماية ووزن</h2>
+<div class="grid">
+<div class="glass r"><h3>الخطوات</h3><input id="st" type="text" inputmode="numeric" placeholder="إجمالي خطوات اليوم" aria-label="الخطوات"><div class="qs"><button class="btn s qs1" data-s="1000">+1000</button><button class="btn s qs1" data-s="3000">+3000</button></div><div class="bar in" id="sb"><b></b></div><small id="sl"></small></div>
+<div class="glass r"><h3>الماية (كوب = 250 مل)</h3><div class="big" id="wt" style="font-size:32px"></div><div class="qs"><button class="btn s" id="wm" aria-label="نقص كوب">−</button><button class="btn" id="wp">+ كوب</button></div><div class="bar in" id="wbar"><b></b></div></div>
+<div class="glass r"><h3>الوزن (كجم)</h3><input id="kg" type="text" inputmode="decimal" placeholder="وزنك الصبح" aria-label="الوزن"><small>اوزن كل يوم صباحاً، والقرار بمتوسط الأسبوع.</small></div>
+</div>
+</section>
+
+<section id="week">
+<h2 class="r">آخر 7 أيام</h2>
+<div class="glass r"><div class="wk" id="wk"></div><p class="k" id="ws" style="margin:10px 0 0"></p></div>
+<details class="glass r"><summary>أهدافي</summary>
+<div class="gi" style="margin-top:10px">
+<div><label for="g_k">سعرات</label><input id="g_k" data-g="k" inputmode="numeric"></div>
+<div><label for="g_p">بروتين (جم)</label><input id="g_p" data-g="p" inputmode="numeric"></div>
+<div><label for="g_c">كارب (جم)</label><input id="g_c" data-g="c" inputmode="numeric"></div>
+<div><label for="g_f">دهون (جم)</label><input id="g_f" data-g="f" inputmode="numeric"></div>
+<div><label for="g_s">خطوات</label><input id="g_s" data-g="s" inputmode="numeric"></div>
+<div><label for="g_w">أكواب ماية</label><input id="g_w" data-g="w" inputmode="numeric"></div>
+</div></details>
+</section>
+
+<section id="plan">
+<h2 class="r">الخطة</h2>
+<details class="glass r"><summary>التغذية</summary>
+<p>احتياجك للثبات حوالي 2200–2350 سعر، والهدف 1800 في أول أسبوعين (عجز 400–500).</p>
+<ul><li>بروتين 130–150 جم (حوالي 1.6–2 جم لكل كجم).</li><li>كارب 170–200 جم من مصادر معقدة: شوفان، رز، بطاطس، عيش بلدي.</li><li>دهون 50–60 جم: زيت زيتون، مكسرات، صفار بيض.</li><li>ثبّت الملح عند مستوى معتدل ولا تقطعه فجأة.</li><li>ماية 2.5–3.5 لتر حسب العطش ولون البول.</li><li>بلاش سكر سائل، وخضار مع كل وجبة رئيسية.</li></ul></details>
+<details class="glass r"><summary>يوم نموذجي ≈ 1800 سعر (تقريبي ±100)</summary>
+<ul><li>فطار: 3 بيضات + 60 جم شوفان + خيار وطماطم.</li><li>غداء: 200 جم صدر فراخ + 200 جم رز + سلطة بملعقة صغيرة زيت.</li><li>سناك: زبادي يوناني + موزة + 15 جم مكسرات.</li><li>عشاء: علبة تونة + 100 جم جبنة قريش + نص رغيف بلدي + سلطة.</li></ul></details>
+<details class="glass r"><summary>التمرين</summary>
+<p>زوّد وزن أو عدات تدريجياً كل أسبوع، وسيب 1–2 عدة احتياطية.</p>
+<ul><li>1: دفع (صدر، كتف، ترايسبس).</li><li>2: سحب (ظهر، كتف خلفي، بايسبس).</li><li>3: أرجل تقيل وبطن.</li><li>4: راحة نشطة، مشي 45–60 دقيقة.</li><li>5: علوي كامل بعدات 10–15.</li><li>6: سفلي خفيف + كور + 20–30 دقيقة كارديو.</li><li>7: راحة تامة.</li></ul></details>
+<details class="glass r"><summary>النوم والتعديل</summary>
+<ul><li>نوم 7–8 ساعات.</li><li>بعد أسبوعين: لو متوسط النزول أقل من 0.25 كجم في الأسبوع، اخصم 100–150 سعر أو زوّد 2000 خطوة. لو أسرع من 1 كجم، زوّد 150 سعر.</li></ul></details>
+<p class="note r">السعرات في الموقع تقديرية من قاعدة بيانات مدمجة. الخطة عامة للأصحاء، ولو عندك مرض مزمن أو بتاخد أدوية استشر دكتور.</p>
+</section>
+</main>
+</div>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+// إعدادات مشروع Firebase الخاص بك
+const firebaseConfig = {
+  apiKey: "AIzaSyCxV0p9_UngCJrd-LsgHX-TWExvUEhyIBw",
+  authDomain: "games-9c4df.firebaseapp.com",
+  databaseURL: "https://games-9c4df-default-rtdb.firebaseio.com",
+  projectId: "games-9c4df",
+  storageBucket: "games-9c4df.firebasestorage.app",
+  messagingSenderId: "768928142544",
+  appId: "1:768928142544:web:53c188ef791ded12cffad5",
+  measurementId: "G-R9WP7FTXZS"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const googleProvider = new GoogleAuthProvider();
+
+var $ = function(i){return document.getElementById(i)};
+let currentUser = null;
+
+// ترجمة رسائل أخطاء Firebase للعربية
+function translateError(code) {
+  switch(code) {
+    case 'auth/invalid-email': return 'البريد الإلكتروني غير صحيح.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential': return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+    case 'auth/email-already-in-use': return 'هذا البريد مسجل بالفعل، اضغط على "دخول".';
+    case 'auth/weak-password': return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+    case 'auth/popup-closed-by-user': return 'تم إغلاق نافذة تسجيل الدخول.';
+    default: return 'حدث خطأ: ' + code;
+  }
+}
+
+// أزرار تسجيل الدخول
+$('btn-login').onclick = async () => {
+  $('auth-err').textContent = '';
+  try {
+    await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value);
+  } catch (e) {
+    $('auth-err').textContent = translateError(e.code);
+  }
+};
+
+$('btn-signup').onclick = async () => {
+  $('auth-err').textContent = '';
+  try {
+    await createUserWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value);
+  } catch (e) {
+    $('auth-err').textContent = translateError(e.code);
+  }
+};
+
+$('btn-google').onclick = async () => {
+  $('auth-err').textContent = '';
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (e) {
+    $('auth-err').textContent = translateError(e.code);
+  }
+};
+
+$('btn-logout').onclick = () => signOut(auth);
+
+// متابعة حالة تسجيل الدخول ومزامنة البيانات
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  if (user) {
+    $('auth-screen').hidden = true;
+    $('main-content').hidden = false;
+    $('user-info').textContent = 'أهلاً، ' + (user.displayName || user.email);
+    io();
+    
+    // جلب البيانات من Firebase Realtime Database
+    const userRef = ref(db, 'users/' + user.uid + '/trackerData');
+    onValue(userRef, (snapshot) => {
+      const cloudData = snapshot.val();
+      if (cloudData && cloudData.g) {
+        S = cloudData;
+        if (!S.d) S.d = {};
+        document.querySelectorAll('[data-g]').forEach(i => {
+          i.value = S.g[i.getAttribute('data-g')];
+        });
+        R();
+      } else {
+        // رفع البيانات المحلية الحالية للسحابة لأول مرة
+        save();
+      }
+    });
+  } else {
+    $('auth-screen').hidden = false;
+    $('main-content').hidden = true;
+  }
+});
+
+function nd(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,'.')}
+function nm(s){return nd(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'')}
+function N(v){var x=parseFloat(nd(v));return isNaN(x)||x<0?0:x}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var SK='A_track1',S=null;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
+if(!S||!S.g)S={g:{k:1800,p:140,c:185,f:55,s:10000,w:10},d:{}};
+
+// دالة الحفظ في المتصفح + السحابة (Firebase)
+function save(){
+  try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}
+  if(currentUser){
+    $('sync-status').textContent = 'جاري الحفظ...';
+    set(ref(db, 'users/' + currentUser.uid + '/trackerData'), S)
+      .then(() => { $('sync-status').textContent = 'تم الحفظ في السحابة ✓'; })
+      .catch(() => { $('sync-status').textContent = 'محفوظ محلياً (تحقق من قواعد البيانات)'; });
+  }
+}
+
+var cur=new Date();
+function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function day(k){if(!S.d)S.d={};if(!S.d[k])S.d[k]={f:[],s:0,w:0,kg:0};if(!S.d[k].f)S.d[k].f=[];return S.d[k]}
+function sum(d){var t={k:0,p:0,c:0,f:0};(d.f||[]).forEach(function(e){t.k+=e.k;t.p+=e.p||0;t.c+=e.c||0;t.f+=e.f||0});return t}
+
+var DB=`بيضه/بيض|155,13,1.1,11|50|0|بيضة
+صدر فراخ/صدور/فراخ/فرخه/دجاج|165,31,0,3.6|0|150|
+وراك فراخ/فخذ فراخ/وراك|209,26,0,11|0|150|
+لحم/ستيك|250,26,0,15|0|150|
+كفته|250,17,5,18|0|120|
+سمك/بلطي/فيليه|130,22,0,4|0|150|
+تونه|116,26,0,1|110|0|علبة
+جبنه قريش/قريش|98,11,3.4,4.3|0|100|
+جبنه بيضاء/جبنه بيضه|260,14,3,21|0|50|
+جبنه رومي/رومي|380,25,1,30|0|30|
+جبنه|300,20,2,24|0|40|
+زبادي يوناني|70,9,4,2|170|0|علبة
+زبادي|61,3.5,4.7,3.3|170|0|علبة
+لبن قليل الدسم|42,3.4,5,1|240|0|كوب
+لبن/حليب|61,3.2,4.8,3.3|240|0|كوب
+شوفان|389,17,66,7|0|60|
+رز/ارز|130,2.7,28,0.3|0|200|
+مكرونه|158,5.8,31,0.9|0|200|
+بطاطس مقليه/فرايز/بطاطس محمره|312,3.4,41,15|0|150|
+بطاطس|90,2,20,0.1|0|200|
+بطاطا|90,2,21,0.2|0|200|
+عيش بلدي/رغيف بلدي/رغيف/عيش|270,9,55,1.5|90|0|رغيف
+توست|265,9,49,3.2|28|0|شريحة
+فول مدمس/فول|110,7,19,0.5|0|200|
+عدس|116,9,20,0.4|0|200|
+حمص|164,9,27,2.6|0|150|
+طعميه/فلافل|333,13,32,18|25|0|قرص
+كشري|150,5,28,2|0|350|
+خيار|15,0.7,3.6,0.1|0|100|
+طماطم|18,0.9,3.9,0.2|0|120|
+سلطه|25,1,4,0.5|0|150|
+خضار/خضروات|35,2,7,0.3|0|200|
+تفاح|52,0.3,14,0.2|180|0|ثمرة
+موز|89,1.1,23,0.3|120|0|موزة
+برتقال|47,0.9,12,0.1|130|0|ثمرة
+عنب|69,0.7,18,0.2|0|150|
+بطيخ|30,0.6,7.6,0.2|0|250|
+مانجو|60,0.8,15,0.4|0|200|
+تمر|282,2.5,75,0.4|8|0|تمرة
+زيت زيتون/زيت|884,0,0,100|5|0|ملعقة صغيرة
+سمنه|900,0,0,100|5|0|ملعقة صغيرة
+زبده|717,0.9,0.1,81|10|0|ملعقة
+عسل|304,0.3,82,0|21|0|ملعقة كبيرة
+سكر|387,0,100,0|4|0|ملعقة صغيرة
+لوز|579,21,22,50|0|15|
+فول سوداني/سوداني|567,26,16,49|0|15|
+جوز|654,15,14,65|0|15|
+كاجو|553,18,30,44|0|15|
+مكسرات|600,20,20,52|0|15|
+واي بروتين/بروتين/واي|400,80,8,6|30|0|سكوب
+شيبسي/شيبس|536,7,53,34|0|40|
+شوكولاته/شيكولاته|546,5,60,31|0|40|
+بسكويت|450,7,70,16|0|30|
+ايس كريم|207,3.5,24,11|0|100|
+كيك|350,5,50,15|0|80|
+بيتزا|266,11,33,10|110|0|شريحة
+برجر|250,13,24,11|0|220|
+شاورما|190,13,17,8|250|0|ساندوتش
+عصير|45,0.7,10,0.2|0|250|
+بيبسي/كولا/كوكاكولا|42,0,10.6,0|330|0|علبة
+لانشون|250,12,5,20|0|30|
+شاي/قهوه|1,0,0,0|0|200|`.split('\n').map(function(l){var a=l.split('|'),n=a[0].split('/');return{al:n.map(nm),nm:n[0],m:a[1].split(',').map(Number),u:+a[2],d:+a[3],l:a[4]||''}});
+
+var SPL=/[+،,\n]|\s+و\s+/;
+function r1(x){return Math.round(x*10)/10}
+function find(t){var b=null,bl=0;DB.forEach(function(f){f.al.forEach(function(a){if(a.length>bl&&t.indexOf(a)>-1){b=f;bl=a.length}})});return b}
+function parse(seg){
+ var t=nm(seg).trim();if(!t)return null;
+ var m=t.match(/(\d+(?:\.\d+)?)\s*(?:سعر|كالوري|كاليري|كال|kcal|cal)/);
+ if(m){var rest=t.replace(m[0],' ').replace(/\s+/g,' ').trim();return{n:rest||'أكل',q:'',k:Math.round(+m[1]),p:0,c:0,f:0}}
+ var g=0,n=0;
+ if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:جم|جرام|غرام|gm|g)/)){g=+m[1];t=t.replace(m[0],' ')}
+ else if(m=t.match(/(\d+(?:\.\d+)?)/)){n=+m[1];t=t.replace(m[0],' ')}
+ else if(/(^|\s)نص(\s|$)/.test(t))n=.5;else if(/(^|\s)ربع(\s|$)/.test(t))n=.25;
+ var f=find(t);if(!f)return{nf:1,t:seg.trim()};
+ var gr,q;
+ if(g){gr=g;q=g+' جم'}
+ else if(f.u){var c=n||1;gr=c*f.u;q=c+' '+f.l}
+ else{gr=n?(n>5?n:n*f.d):f.d;q=Math.round(gr)+' جم'}
+ return{n:f.nm,q:q,k:Math.round(f.m[0]*gr/100),p:r1(f.m[1]*gr/100),c:r1(f.m[2]*gr/100),f:r1(f.m[3]*gr/100)};
+}
+var HINT='اكتب بالعربي: «3 بيض + 200 جم رز» أو «كباب 400 سعر». السعرات بتتحسب وانت بتكتب.';
+var P=[];
+function lastSep(r){return Math.max(r.lastIndexOf('+'),r.lastIndexOf('،'),r.lastIndexOf(','),r.lastIndexOf('\n'))}
+function pv(){
+ var raw=$('fi').value,segs=raw.split(SPL).map(function(x){return x.trim()}).filter(Boolean),h='',tot=0;
+ P=segs.map(parse).filter(Boolean);
+ var nf=P.filter(function(x){return x.nf});
+ P.forEach(function(x){if(x.nf)h+='<li class="k">مش لاقي «'+esc(x.t)+'»</li>';else{tot+=x.k;h+='<li><span>'+esc(x.n)+' <small>'+esc(x.q)+'</small></span><b>'+x.k+'</b></li>'}});
+ if(P.length>1&&!nf.length)h+='<li class="tt"><span>الإجمالي</span><b>'+tot+' سعر</b></li>';
+ $('pr').innerHTML=h;$('mkw').hidden=!nf.length;
+ if(!nf.length)$('hn').textContent=P.length?'اضغط «أضف» أو Enter.':HINT;
+ var seg=raw.slice(lastSep(raw)+1),w=nm(seg).replace(/[\d.]+/g,' ').replace(/جم|جرام|غرام/g,' ').trim(),ch=[];
+ if(w.length>1)DB.forEach(function(f){if(ch.length<6&&f.al.some(function(a){return a.indexOf(w)>-1}))ch.push(f)});
+ $('ch').innerHTML=ch.map(function(f){return '<button type="button" class="chip" data-n="'+esc(f.nm)+'">'+esc(f.nm)+'</button>'}).join('');
+}
+function add(){
+ pv();if(!P.length)return;
+ var nf=P.filter(function(x){return x.nf}),mk=N($('mk').value);
+ if(nf.length&&(nf.length>1||!mk)){$('hn').textContent=nf.length>1?'ضيف الأكلات اللي مش معروفة واحدة واحدة.':'اكتب سعرات «'+nf[0].t+'» في الخانة اللي تحت.';$('mk').focus();return}
+ var d=day(key(cur));
+ P.forEach(function(x){d.f.push(x.nf?{n:x.t,q:'',k:Math.round(mk),p:0,c:0,f:0}:{n:x.n,q:x.q,k:x.k,p:x.p,c:x.c,f:x.f})});
+ save();$('fi').value='';$('mk').value='';pv();R();
+}
+function R(){
+ var k=key(cur),d=day(k),G=S.g,t=sum(d),left=Math.round(G.k-t.k),over=left<0,td=key(new Date());
+ $('dl').textContent=(k===td?'النهاردة · ':'')+cur.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+ $('nd').disabled=k>=td;
+ $('left').textContent=over?'زيادة '+(-left):left;$('left').style.color=over?'var(--warn)':'';
+ $('eat').textContent='أكلت '+Math.round(t.k)+' من '+G.k+' سعر';
+ var rg=$('rg');rg.style.strokeDashoffset=326.7*(1-Math.min(1,t.k/(G.k||1)));rg.style.stroke=over?'var(--warn)':'url(#gr)';
+ $('mac').innerHTML=[['بروتين',t.p,G.p],['كارب',t.c,G.c],['دهون',t.f,G.f]].map(function(m){return '<div class="mr"><span>'+m[0]+'</span><span>'+Math.round(m[1])+' / '+m[2]+' جم</span></div><div class="bar in" style="--w:'+Math.min(100,m[1]/(m[2]||1)*100)+'%"><b></b></div>'}).join('');
+ $('lg').innerHTML=(d.f&&d.f.length)?d.f.map(function(e,i){return '<li><span>'+esc(e.n)+(e.q?' <small>'+esc(e.q)+'</small>':'')+'</span><b>'+e.k+'</b><button class="x" data-i="'+i+'" aria-label="حذف">×</button></li>'}).join(''):'<li class="k">مفيش أكل متسجل في اليوم ده.</li>';
+ if(document.activeElement!==$('st'))$('st').value=d.s||'';
+ if(document.activeElement!==$('kg'))$('kg').value=d.kg||'';
+ $('sb').style.setProperty('--w',Math.min(100,(d.s||0)/(G.s||1)*100)+'%');
+ $('sl').textContent=(d.s||0)>=G.s?'وصلت هدفك 👏':'فاضل '+(G.s-(d.s||0))+' خطوة';
+ $('wt').textContent=(d.w||0)+' من '+G.w+' كوب';
+ $('wbar').style.setProperty('--w',Math.min(100,(d.w||0)/(G.w||1)*100)+'%');
+ var bars='',ek=0,en=0,es=0,sn=0,kgs=[];
+ for(var i=6;i>=0;i--){var dt=new Date(cur);dt.setDate(dt.getDate()-i);var x=S.d&&S.d[key(dt)],kk=x?Math.round(sum(x).k):0;
+  if(x&&x.f&&x.f.length){ek+=kk;en++}if(x&&x.s){es+=x.s;sn++}if(x&&x.kg)kgs.push(x.kg);
+  bars+='<div class="wc"><div class="wb"><i class="'+(kk>G.k?'ov':'')+'" style="height:'+Math.min(100,kk/(G.k||1)*100)+'%"></i></div><small>'+dt.toLocaleDateString('ar-EG',{weekday:'short'})+'</small></div>'}
+ $('wk').innerHTML=bars;
+ $('ws').textContent='متوسط السعرات: '+(en?Math.round(ek/en):'-')+' · متوسط الخطوات: '+(sn?Math.round(es/sn):'-')+' · الوزن: '+(kgs.length>1?kgs[0]+' ← '+kgs[kgs.length-1]+' كجم':kgs.length?kgs[0]+' كجم':'-');
+}
+$('pd').onclick=function(){cur.setDate(cur.getDate()-1);R()};
+$('nd').onclick=function(){cur.setDate(cur.getDate()+1);R()};
+$('fi').addEventListener('input',pv);
+$('fi').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+$('mk').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+$('ad').onclick=add;
+$('ch').onclick=function(e){var n=e.target.getAttribute('data-n');if(!n)return;var raw=$('fi').value,ix=lastSep(raw),m=raw.slice(ix+1).match(/^\s*[\d٠-٩.٫]+\s*(?:جم|جرام|غرام)?/);$('fi').value=raw.slice(0,ix+1)+(ix>=0?' ':'')+(m?m[0].trim()+' ':'')+n;pv();$('fi').focus()};
+$('lg').onclick=function(e){var i=e.target.getAttribute('data-i');if(i!==null){day(key(cur)).f.splice(+i,1);save();R()}};
+$('st').oninput=function(){day(key(cur)).s=Math.round(N(this.value));save();R()};
+document.querySelectorAll('.qs1').forEach(function(b){b.onclick=function(){var d=day(key(cur));d.s=(d.s||0)+(+b.getAttribute('data-s'));save();R()}});
+$('wp').onclick=function(){var d=day(key(cur));d.w=(d.w||0)+1;save();R()};
+$('wm').onclick=function(){var d=day(key(cur));d.w=Math.max(0,(d.w||0)-1);save();R()};
+$('kg').oninput=function(){day(key(cur)).kg=N(this.value);save();R()};
+document.querySelectorAll('[data-g]').forEach(function(i){var g=i.getAttribute('data-g');i.value=S.g[g];i.oninput=function(){S.g[g]=N(i.value)||1;save();R()}});
+$('hn').textContent=HINT;pv();R();
+
+/* الأنيميشن */
+var appEl=$('app'),logo=$('logo'),B=document.body;
+function io(){var els=document.querySelectorAll('.r');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)})}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function intro(){
+ if(!logo.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){appEl.style.clipPath='none';io();return}
+ B.style.overflow='hidden';
+ var w=innerWidth,h=innerHeight,r=logo.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var dx=w/2-cx,dy=h/2-cy,s=Math.min(150,w*.42)/r.width,T0='translate('+dx+'px,'+dy+'px) scale('+s+')';
+ var a=logo.animate([{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale('+s*.7+')'},{opacity:1,transform:T0}],{duration:1200,easing:'ease-out',fill:'both'});
+ a.finished.then(function(){
+  return logo.animate([{boxShadow:'0 0 40px rgba(110,231,200,.3)'},{boxShadow:'0 0 110px rgba(138,170,255,.55)'},{boxShadow:'0 0 40px rgba(110,231,200,.3)'}],{duration:1200,easing:'ease-in-out'}).finished;
+ }).then(function(){
+  var fr=[];for(var i=0;i<=60;i++){var t=i/60,e=ease(t);fr.push({offset:t,transform:'translate('+dx*(1-e)+'px,'+(dy*(1-e)-Math.sin(Math.PI*e)*50)+'px) scale('+(1+(s-1)*(1-e))+')'})}
+  var tr=logo.animate(fr,{duration:1900,easing:'linear',fill:'forwards'});
+  setTimeout(function(){reveal(cx,cy,w,h)},1500);
+  return tr.finished;
+ }).catch(function(){appEl.style.clipPath='none';B.style.overflow='';io()});
+}
+function reveal(cx,cy,w,h){
+ var R0=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy))+60,c='circle(';
+ var rg=document.createElement('div');rg.className='ring';rg.style.left=cx+'px';rg.style.top=cy+'px';document.body.appendChild(rg);
+ rg.animate([{transform:'scale(.6)',opacity:.7},{transform:'scale('+(R0/50)+')',opacity:0}],{duration:2400,easing:'cubic-bezier(.65,0,.2,1)'}).finished.then(function(){rg.remove()});
+ var an=appEl.animate([{clipPath:c+'0px at '+cx+'px '+cy+'px)'},{clipPath:c+R0+'px at '+cx+'px '+cy+'px)'}],{duration:2400,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'});
+ io();
+ an.finished.then(function(){appEl.style.clipPath='none';an.cancel();B.style.overflow=''}).catch(function(){appEl.style.clipPath='none';B.style.overflow=''});
+}
+logo.addEventListener('click',function(){location.reload()});
+logo.addEventListener('keydown',function(e){if(e.key==='Enter')location.reload()});
+intro();
+</script>
+</body>
+</html>
